@@ -49,3 +49,10 @@
 .control-sidebar-slide-open .control-sidebar::before {
   transition: none;
 }
+
+// Allow dropdown menus to render upwards when marked with .dropdown-menu-up
+.position-relative .dropdown-menu.dropdown-menu-up {
+  top: auto !important;
+  bottom: 100% !important;
+  margin-bottom: 0.25rem;
+}

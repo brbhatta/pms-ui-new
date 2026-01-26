@@ -10,7 +10,7 @@ import {Form, InputGroup} from 'react-bootstrap';
 import {Button} from '@app/styles/common';
 import {DoLogin} from "@modules/auth/actions/DoLogin.ts";
 import {useAction, useEntity} from "@framework/state";
-import {loginSuccess, setCurrentUser} from "@app/store/reducers/auth";
+import {loginSuccess, setCurrentUser} from '@app/store/reducers/auth';
 import {useAppDispatch} from '@app/store/store';
 import {CurrentUserEntity} from "@modules/auth/entities/CurrentUserEntity.ts";
 import {toast} from "react-toastify";
@@ -30,8 +30,8 @@ const Login = () => {
             const userIdentity = await loginAction.execute({ email, password });
             const token = `${userIdentity.tokenType} ${userIdentity.accessToken}`;
 
-            // Set token first so subsequent fetches include Authorization header
-            dispatch(loginSuccess({token}));
+            // Set token and issued-at timestamp so TTL can be enforced
+            dispatch(loginSuccess({ token }));
 
             // Fetch the current user via the entity and get the returned value directly
             const fetchedUser = await currentUserEntity.fetch();

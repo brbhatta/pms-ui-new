@@ -2,35 +2,31 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import translationEN from '../locales/en/translation.json';
-import translationTR from '../locales/tr/translation.json';
-import translationDE from '../locales/de/translation.json';
-import translationES from '../locales/es/translation.json';
-import translationFR from '../locales/fr/translation.json';
+import translationNP from '../locales/np/translation.json';
 
 // the translations
 const resources = {
   en: {
     translation: translationEN,
   },
-  tr: {
-    translation: translationTR,
+  np: {
+    translation: translationNP,
   },
-  es: {
-    translation: translationES,
-  },
-  fr: {
-    translation: translationFR,
-  },
-  de: {
-    translation: translationDE,
-  },
+};
+
+const getInitialLanguage = () => {
+  if (typeof window !== 'undefined') {
+    const storedLng = localStorage.getItem('i18nextLng');
+    if (storedLng) return storedLng;
+  }
+  return 'en';
 };
 
 i18n
   .use(initReactI18next as any) // passes i18n down to react-i18next
   .init({
     resources,
-    lng: 'en',
+    lng: getInitialLanguage(),
     interpolation: {
       escapeValue: false, // react already safes from xss
     },

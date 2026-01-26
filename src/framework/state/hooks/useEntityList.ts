@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { formatQueryString, makeApiRequest } from '../../api';
 import { StoredEntityListState, useContextState } from '../store';
 import { ErrorMessage } from '../types.ts';
@@ -87,6 +87,10 @@ export type UseEntityListHook<TItem> = {
    */
   error: any | null
   /**
+   * Meta information about the entity list.
+   */
+  meta: EntityListMeta | null
+  /**
    * Causes the first page of the list to be fetched.
    *
    * @see fetchAsync
@@ -118,6 +122,18 @@ export type UseEntityListHook<TItem> = {
    * Clears the current value and error for the list.
    */
   clear: () => void
+  /**
+   * Causes a specific page of the list to be fetched.
+   *
+   * @param pageNumber - The page number to fetch.
+   */
+  fetchPage: (pageNumber: number) => Promise<void>
+  /**
+   * Causes a specific page of the list to be fetched. Errors are handled silently.
+   *
+   * @param pageNumber - The page number to fetch.
+   */
+  fetchPageAsync: (pageNumber: number) => void
 }
 
 /**
@@ -188,6 +204,7 @@ export function useEntityList<TItem, TPayloadItem = any>(
   const { key, fetchUrl, itemTransform, fetchErrorMessageFactory } = type;
 
   const [state, setState] = useContextState<StoredEntityListState<TItem>>(key);
+  const [meta, setMeta] = useState<EntityListMeta | null>(null);
 
   const nextPage = (state?.nextPage ?? 0);
   const hasMore = state?.hasMore ?? true;
@@ -221,7 +238,7 @@ export function useEntityList<TItem, TPayloadItem = any>(
   const fetchPage = useCallback(async (pageNumber: number) => {
     setState(s => ({
       key: key,
-      pages: s?.pages ?? {},
+      pages: {}, // Clear previous pages for numbered pagination
       hasMore: true,
       isLoading: true,
       nextPage: pageNumber,
@@ -232,45 +249,67 @@ export function useEntityList<TItem, TPayloadItem = any>(
     try {
       const finalQuery = {
         ...finalOptions.query,
-        offset: (pageNumber - 1) * finalOptions.pageSize,
-        limit: finalOptions.pageSize
+        page: pageNumber,
       };
 
       const url = `${fetchUrl}${formatQueryString(finalQuery)}`;
-      const response = await makeApiRequest<TPayloadItem[]>(url);
+      const response = await makeApiRequest<{ data: TPayloadItem[]; meta?: any; links?: any }>(url);
+      // Always extract array from response.payload.data if present, fallback to array
+      let itemsArray: any[] = [];
+      if (response.payload && Array.isArray(response.payload.data)) {
+        itemsArray = response.payload.data;
+      } else if (response.payload && Array.isArray(response.payload)) {
+        itemsArray = response.payload;
+      }
+      // Transform items if needed
       const newItems = itemTransform
-        ? response.payload.map(itemTransform)
-        : response.payload as unknown as TItem[];
-
+        ? itemsArray.map(itemTransform)
+        : itemsArray as unknown as TItem[];
+      // Determine hasMore from meta or links
+      let hasMore = true;
+      if (response.payload?.meta) {
+        const { totalPages, currentPage } = response.payload.meta;
+        if (typeof totalPages === 'number' && typeof currentPage === 'number') {
+          hasMore = currentPage < totalPages;
+        }
+      }
+      if (response.payload?.links && response.payload.links.next === null) {
+        hasMore = false;
+      }
+      let metaInfo: EntityListMeta | null = null;
+      if (response.payload?.meta) {
+        const { totalResources, currentPage, totalPages, pageSize } = response.payload.meta;
+        metaInfo = {
+          totalResources: Number(totalResources) || 0,
+          currentPage: Number(currentPage) || 1,
+          totalPages: Number(totalPages) || 1,
+          pageSize: Number(pageSize) || pageSize,
+        };
+      }
+      setMeta(metaInfo);
       setState(s => ({
         key: key,
-        // Pages are stored, rather than a simple array, in order to avoid possible data races where duplicate pages
-        // may be fetched.
-        pages: {...(s?.pages ?? {}), [pageNumber]: newItems},
-        hasMore: !response.headers.isLastRecord,
+        pages: { [pageNumber]: newItems }, // Replace with only the new page
+        hasMore,
         isLoading: false,
         nextPage: pageNumber + 1,
         options: finalOptions,
         error: null,
       }));
-
     } catch (e: any) {
       if (fetchErrorMessageFactory) {
         e._wasHandledByEntityListHook = true;
       }
-
       const errorObject = errorAsPlainObject(e);
-
       setState(s => ({
         key: key,
-        pages: s?.pages ?? {},
+        pages: {},
         hasMore: true,
         isLoading: false,
         nextPage: pageNumber,
         options: finalOptions,
         error: errorObject,
       }));
-
       const message = fetchErrorMessageFactory?.(e);
       if (message) {
         toast.error(message.message);
@@ -302,6 +341,10 @@ export function useEntityList<TItem, TPayloadItem = any>(
     });
   }, [fetchMore]);
 
+  const fetchPageAsync = useCallback((pageNumber: number) => {
+    fetchPage(pageNumber).then().catch(() => {});
+  }, [fetchPage]);
+
   useEffect(() => {
     if (options.fetchOnMount) {
       fetchAsync();
@@ -331,10 +374,13 @@ export function useEntityList<TItem, TPayloadItem = any>(
     hasMore: state?.hasMore ?? true,
     isLoading: state?.isLoading ?? false,
     error: state?.error ?? null,
+    meta,
     fetch: fetch,
     fetchAsync: fetchAsync,
     fetchMore: fetchMore,
     fetchMoreAsync: fetchMoreAsync,
+    fetchPage: fetchPage,
+    fetchPageAsync: fetchPageAsync,
     clear: clear,
   };
 }
@@ -345,3 +391,10 @@ window.addEventListener('unhandledrejection', (event: PromiseRejectionEvent) => 
     event.preventDefault();
   }
 });
+
+export type EntityListMeta = {
+  totalResources: number;
+  currentPage: number;
+  totalPages: number;
+  pageSize: number;
+};

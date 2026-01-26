@@ -1,3 +1,6 @@
+@import "../../node_modules/bootstrap/scss/functions";
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/mixins";
 // Variables
 //
 // Variables should follow the `$component-state-property-size` formula for
@@ -167,7 +170,6 @@ $link-hover-color:          darken($link-color, 15%) !default;
 $link-hover-decoration:     none !default;
 
 // Paragraphs
-//
 // Style p element.
 
 $paragraph-margin-bottom:   1rem !default;
@@ -529,7 +531,7 @@ $custom-file-border-width:          $input-btn-border-width !default;
 $custom-file-border-color:          $input-border-color !default;
 $custom-file-border-radius:         $input-border-radius !default;
 $custom-file-box-shadow:            $custom-select-focus-box-shadow !default;
-$custom-file-button-color:          $custom-file-color !default;
+$custom-file-button-color:          $custom-file_color !default;
 $custom-file-button-bg:             $input-group-addon-bg !default;
 $custom-file-text: (
   en: "Browse"
@@ -634,7 +636,7 @@ $navbar-light-color:                rgba($black, .5) !default;
 $navbar-light-hover-color:          rgba($black, .7) !default;
 $navbar-light-active-color:         rgba($black, .9) !default;
 $navbar-light-disabled-color:       rgba($black, .3) !default;
-$navbar-light-toggler-icon-bg:      str-replace(url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='#{$navbar-light-color}' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"), "#", "%23") !default;
+$navbar-light-toggler-icon-bg:      str-replace(url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath stroke='#{$navbar-light-color}' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"), "#", "%23") !default;
 $navbar-light-toggler-border-color: rgba($black, .1) !default;
 
 // Pagination

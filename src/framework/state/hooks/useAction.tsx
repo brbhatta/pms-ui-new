@@ -95,6 +95,13 @@ export type ActionType<TArgs extends unknown[], TReturnValue = void> = {
    * The function is assumed to be stable between re-renders, any change after the initial use will not take effect.
    */
   onError?: (params: ErrorHandlerParams<TArgs>) => Promise<void>
+  /**
+   * (Optional)
+   *
+   * Used to create an {@link ErrorMessage} that is then published as a toast message
+   * when the action succeeds.
+   */
+  successMessageFactory?: (result: TReturnValue, args: TArgs) => ErrorMessage;
 }
 
 /**
@@ -133,6 +140,7 @@ export function useAction<TArgs extends unknown[], TReturnValue = void>(
     action,
     onError,
     errorMessageFactory,
+    successMessageFactory,
   } = type;
 
   const [state, setState] = useContextState<StoredActionState<TReturnValue>>(key);
@@ -156,6 +164,15 @@ export function useAction<TArgs extends unknown[], TReturnValue = void>(
           error: null,
           returnValue: result,
         });
+
+        const successMessage = successMessageFactory?.(result, args);
+        if (successMessage) {
+          const text = successMessage.title
+            ? `${successMessage.title}: ${successMessage.message}`
+            : successMessage.message;
+          toast.success(text);
+        }
+
         return result;
       } catch (e: any) {
         if (!abortController.signal.aborted) {
@@ -176,7 +193,10 @@ export function useAction<TArgs extends unknown[], TReturnValue = void>(
 
           const errorMessage = errorMessageFactory?.(e);
           if (errorMessage) {
-            toast.error(errorMessage.message);
+            const text = errorMessage.title
+              ? `${errorMessage.title}: ${errorMessage.message}`
+              : errorMessage.message;
+            toast.error(text);
           }
 
           throw e;

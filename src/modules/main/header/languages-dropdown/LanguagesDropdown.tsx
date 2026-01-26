@@ -15,24 +15,9 @@ const languages: Language[] = [
     label: 'header.language.english',
   },
   {
-    key: 'tr',
-    icon: 'flag-icon-tr',
-    label: 'header.language.turkish',
-  },
-  {
-    key: 'de',
-    icon: 'flag-icon-de',
-    label: 'header.language.german',
-  },
-  {
-    key: 'fr',
-    icon: 'flag-icon-fr',
-    label: 'header.language.french',
-  },
-  {
-    key: 'es',
-    icon: 'flag-icon-es',
-    label: 'header.language.spanish',
+    key: 'np',
+    icon: 'flag-icon-np',
+    label: 'header.language.nepali',
   },
 ];
 
@@ -42,6 +27,7 @@ const LanguagesDropdown = () => {
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
+    localStorage.setItem('i18nextLng', lng);
   };
 
   const getCurrentLanguage = (): Language => {

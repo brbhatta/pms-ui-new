@@ -49,11 +49,8 @@
       "contact": "Contact"
     },
     "language": {
-      "turkish": "Turkish",
-      "english": "English",
-      "german": "German",
-      "french": "French",
-      "spanish": "Spanish"
+      "nepali": "Nepali",
+      "english": "English"
     },
     "messages": {
       "ago": "{{quantity}} {{unit}} Ago",
@@ -79,7 +76,11 @@
       "profile": "Profile",
       "blank": "Blank",
       "mainMenu": "Main Menu",
-      "subMenu": "Sub Menu"
+      "subMenu": "Sub Menu",
+      "organisationManagement": "Organisation",
+      "organisationUnits": "Organisation Units",
+      "jobPostings": "Job Postings",
+      "userManagement": "User Management"
     }
   },
   "footer": {

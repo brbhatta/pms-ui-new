@@ -20,9 +20,21 @@ export const MENU: IMenuItem[] = [
     path: '/',
   },
   {
-    name: i18n.t('menusidebar.label.blank'),
-    icon: 'fas fa-wrench nav-icon',
-    path: '/blank',
+    name: i18n.t('menusidebar.label.organisationManagement'),
+    icon: 'far fa-caret-square-down nav-icon',
+    children: [
+      {
+        name: i18n.t('menusidebar.label.organisationUnits'),
+        icon: 'fas fa-hammer nav-icon',
+        path: '/organisation-units',
+      },
+
+      {
+        name: i18n.t('menusidebar.label.jobPostings'),
+        icon: 'fas fa-cogs nav-icon',
+        path: '/job-assignments',
+      },
+    ],
   },
   {
     name: i18n.t('menusidebar.label.mainMenu'),

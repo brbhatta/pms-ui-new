@@ -28,7 +28,7 @@ const initialState: UiState = {
   screenSize: calculateWindowSize(window.innerWidth),
   darkMode: false,
   navbarVariant: 'navbar-light',
-  sidebarSkin: 'sidebar-dark-primary',
+  sidebarSkin: 'sidebar-light-primary', // changed from 'sidebar-dark-primary' to light
   menuSidebarCollapsed: false,
   controlSidebarCollapsed: true,
   headerBorder: false,

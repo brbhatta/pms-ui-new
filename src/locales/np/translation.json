@@ -1,0 +1,99 @@
+{
+  "login": {
+    "label": {
+      "signIn": "आफ्नो सत्र सुरु गर्न साइन इन गर्नुहोस्",
+      "rememberMe": "मलाई सम्झनुहोस्",
+      "forgotPass": "मैले पासवर्ड बिर्सें",
+      "registerNew": "नयाँ सदस्यता दर्ता गर्नुहोस्"
+    },
+    "button": {
+      "signIn": {
+        "label": "साइन इन",
+        "social": "{{what}} प्रयोग गरेर साइन इन गर्नुहोस्"
+      },
+      "signUp": {
+        "label": "साइन अप",
+        "social": "{{what}} प्रयोग गरेर साइन अप गर्नुहोस्"
+      },
+      "signOut": "साइन आउट"
+    }
+  },
+  "register": {
+    "alreadyHave": "मेरो पहिले नै सदस्यता छ",
+    "registerNew": "नयाँ सदस्यता दर्ता गर्नुहोस्",
+    "label": "दर्ता गर्नुहोस्"
+  },
+  "recover": {
+    "forgotYourPassword": "तपाईंले पासवर्ड बिर्सनुभयो? यहाँ तपाईं सजिलै नयाँ पासवर्ड प्राप्त गर्न सक्नुहुन्छ।",
+    "oneStepAway": "तपाईं नयाँ पासवर्डबाट केवल एक कदम टाढा हुनुहुन्छ, अहिले नै पासवर्ड पुन: प्राप्त गर्नुहोस्।",
+    "changePassword": "पासवर्ड परिवर्तन गर्नुहोस्",
+    "requestNewPassword": "नयाँ पासवर्ड अनुरोध गर्नुहोस्"
+  },
+  "main": {
+    "label": {
+      "moreInfo": "थप जानकारी",
+      "follow": "अनुसरण गर्नुहोस्",
+      "aboutMe": "मेरो बारेमा",
+      "education": "शिक्षा",
+      "location": "स्थान",
+      "skills": "सीपहरू",
+      "notes": "नोटहरू",
+      "activity": "गतिविधि",
+      "timeline": "समयरेखा",
+      "settings": "सेटिङहरू"
+    }
+  },
+  "header": {
+    "label": {
+      "home": "गृहपृष्ठ",
+      "contact": "सम्पर्क"
+    },
+    "language": {
+      "nepali": "नेपाली",
+      "english": "अंग्रेजी"
+    },
+    "messages": {
+      "ago": "{{quantity}} {{unit}} अघि",
+      "seeAll": "सबै सन्देशहरू हेर्नुहोस्"
+    },
+    "notifications": {
+      "count": "{{quantity}} सूचना",
+      "newMessagesCount": "{{quantity}} नयाँ सन्देशहरू",
+      "friendRequestsCount": "{{quantity}} साथी अनुरोधहरू",
+      "reportsCount": "{{quantity}} नयाँ प्रतिवेदनहरू",
+      "seeAll": "सबै सूचनाहरू हेर्नुहोस्"
+    },
+    "user": {
+      "profile": "प्रोफाइल",
+      "followers": "अनुयायीहरू",
+      "sales": "बिक्री",
+      "friends": "साथीहरू"
+    }
+  },
+  "menusidebar": {
+    "label": {
+      "dashboard": "ड्यासबोर्ड",
+      "profile": "प्रोफाइल",
+      "blank": "खाली",
+      "mainMenu": "मुख्य मेनु",
+      "subMenu": "उप-मेनु",
+      "organisationManagement": "संस्था व्यवस्थापन",
+      "organisationUnits": "संस्था इकाइहरू",
+      "jobPostings": "रोजगारी पोस्टिङहरू",
+      "userManagement": "प्रयोगकर्ता व्यवस्थापन"
+    }
+  },
+  "footer": {
+    "version": "संस्करण",
+    "copyright": "सबै अधिकार सुरक्षित।"
+  },
+  "views": {
+    "user": {
+      "profile": "प्रयोगकर्ता प्रोफाइल",
+      "following": "अनुसरण गर्दै"
+    }
+  },
+  "measurement": {
+    "quantityUnit": "{{quantity}} {{unit}}"
+  }
+}

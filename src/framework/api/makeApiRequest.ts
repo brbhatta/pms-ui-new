@@ -91,9 +91,18 @@ export async function makeApiRequest<T>(url: string, options: RequestOptions = {
         }
     };
 
-    const response = await makeApiRequestWithRetry(url, finalOptions);
+    const response = await makeApiRequestWithRetry(getApiUrl(url), finalOptions);
 
     return handleResponse(response);
+}
+
+function getApiUrl(url: string): string {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL;
+    if (!url.startsWith('http')) {
+        // Ensure no double slash
+        return `${baseUrl.replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
+    }
+    return url;
 }
 
 async function makeApiRequestWithRetry(url: string, options: RequestOptions): Promise<Response> {
